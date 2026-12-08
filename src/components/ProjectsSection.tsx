@@ -1,42 +1,39 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "./ui/card";
 import { Badge } from "./ui/badge";
 import { Button } from "./ui/button";
-import { ExternalLink, Github, LayoutDashboard, Users, FlaskConical, Atom, BookOpen, TrendingUp, Calculator, Compass, LucideIcon } from "lucide-react";
+import { ExternalLink, Github, FlaskConical, Atom, BookOpen, TrendingUp, Calculator, ArrowRight, LucideIcon } from "lucide-react";
 
-const projects: { title: string; category: string; description: string; tags: string[]; github: string; demo: string; icon: LucideIcon }[] = [
+const featuredProject = {
+  title: "FiberX",
+  description:
+    "GUI application for scientific researchers to analyze optical fiber sensor spectrum data in real-time — supports multi-sensor types, spectral range selection, and live data acquisition.",
+  tags: ["Python", "Spectrum Analysis", "GUI"],
+  github: "https://github.com/RuihaoQiu/FiberX",
+  demo: "/#/fiberx",
+  icon: FlaskConical,
+};
+
+const projects: { title: string; description: string; tags: string[]; github: string; demo: string; icon: LucideIcon }[] = [
   {
-    title: "Strategic Workforce Planning",
-    category: "Product",
+    title: "Auto Report Agents",
     description:
-      "An integrated platform uniting internal workforce insights with global labor market intelligence — spanning market intelligence, job architecture, workforce planning, and talent marketplace. Built on our LLM-based extraction foundation to power data-driven decisions about the future of the organization.",
-    tags: ["LLM", "Labor Market Intelligence", "Workforce Planning"],
-    github: "",
-    demo: "/#/strategic-workforce-planning",
-    icon: Compass,
+      "Conversational AI agent for generating and reviewing accounting reports — upload Excel data, generate Word reports from templates, and ask questions about results.",
+    tags: ["Agentic AI", "LLM", "Python"],
+    github: "https://github.com/RuihaoQiu/auto-report-agents",
+    demo: "/#/auto-report",
+    icon: Calculator,
   },
   {
-    title: "AI for Jobs & Profiles",
-    category: "Product",
+    title: "ML for Material Science",
     description:
-      "The foundation layer beneath every product and analysis — turning messy job posts and profiles into clean, structured intelligence. LLM-based extraction replaces dozens of small models with one pipeline that is more accurate, multilingual by default, and easier to evolve as requirements change.",
-    tags: ["LLM", "NLP", "Structured Extraction"],
-    github: "",
-    demo: "/#/ai-jobs",
-    icon: Users,
-  },
-  {
-    title: "SmartData / SmartPeople / SmartPlan",
-    category: "Product",
-    description:
-      "Search and recommender systems for labor market intelligence, and agentic AI workflows for workforce planning and organizational restructuring at scale.",
-    tags: ["LLM", "Agentic AI", "Recommender Systems"],
-    github: "",
-    demo: "/#/smart-apps",
-    icon: LayoutDashboard,
+      "ML models for classification and physical property prediction trained on 10,000+ materials. Simulated electronic structures across 50+ nanomaterials using first-principles optimization on distributed HPC clusters.",
+    tags: ["Graph Neural Networks", "DFT", "PyTorch"],
+    github: "https://github.com/RuihaoQiu/Machine-learning-on-materials-research",
+    demo: "/#/ml-materials",
+    icon: Atom,
   },
   {
     title: "LiveProjects — Manning Publications",
-    category: "Project",
     description:
       "A Python tutorial published by Manning covering four real-world NLP projects — from data pipelines to text classification and information extraction.",
     tags: ["Python", "NLP", "Tutorial"],
@@ -46,7 +43,6 @@ const projects: { title: string; category: string; description: string; tags: st
   },
   {
     title: "Labor Cost Prediction",
-    category: "Project",
     description:
       "End-to-end deep learning model predicting and planning labor budgets for 5,000+ employees. Reduced labor planning costs by 50% with automated cross-departmental data acquisition and analysis.",
     tags: ["Deep Learning", "Forecasting", "Time Series"],
@@ -54,52 +50,24 @@ const projects: { title: string; category: string; description: string; tags: st
     demo: "#",
     icon: TrendingUp,
   },
-  {
-    title: "Auto Report Agents",
-    category: "Research",
-    description:
-      "Conversational AI agent for generating and reviewing accounting reports — upload Excel data, generate Word reports from templates, and ask questions about results.",
-    tags: ["Agentic AI", "LLM", "Python"],
-    github: "https://github.com/RuihaoQiu/auto-report-agents",
-    demo: "/#/auto-report",
-    icon: Calculator,
-  },
-  {
-    title: "FiberX",
-    category: "Research",
-    description:
-      "GUI application for scientific researchers to analyze optical fiber sensor spectrum data in real-time — supports multi-sensor types, spectral range selection, and live data acquisition.",
-    tags: ["Python", "Spectrum Analysis", "GUI"],
-    github: "https://github.com/RuihaoQiu/FiberX",
-    demo: "/#/fiberx",
-    icon: FlaskConical,
-  },
-  {
-    title: "ML for Material Science",
-    category: "Research",
-    description:
-      "ML models for classification and physical property prediction trained on 10,000+ materials. Simulated electronic structures across 50+ nanomaterials using first-principles optimization on distributed HPC clusters.",
-    tags: ["Graph Neural Networks", "DFT", "PyTorch"],
-    github: "https://github.com/RuihaoQiu/Machine-learning-on-materials-research",
-    demo: "/#/ml-materials",
-    icon: Atom,
-  },
-  {
-    title: "Real-Time Water Consumption Simulation",
-    category: "Project",
-    description:
-      "Maintenance forecasting for railway operators predicting water consumption based on passenger data, operating schedules, and weather patterns to reduce operational costs.",
-    tags: ["Simulation", "Time Series", "IoT"],
-    github: "",
-    demo: "#",
-    icon: BookOpen,
-  },
 ];
 
-const catalogues: { label: string; category: string }[] = [
-  { label: "Products at Scale", category: "Product" },
-  { label: "Products for Labs & Startups", category: "Research" },
-  { label: "Projects", category: "Project" },
+const previousProducts = [
+  {
+    title: "Strategic Workforce Planning",
+    description: "Integrated platform uniting workforce insights with global labor market intelligence.",
+    tags: ["LLM", "Workforce Planning"],
+  },
+  {
+    title: "AI for Jobs & Profiles",
+    description: "LLM-based extraction turning unstructured job posts into clean, structured data at scale.",
+    tags: ["LLM", "NLP"],
+  },
+  {
+    title: "SmartData / SmartPeople / SmartPlan",
+    description: "Search, recommender systems, and agentic AI workflows for labor market intelligence.",
+    tags: ["Agentic AI", "Recommender Systems"],
+  },
 ];
 
 function ProjectCard({ project }: { project: typeof projects[0] }) {
@@ -163,24 +131,50 @@ export function ProjectsSection() {
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl lg:text-5xl tracking-tight mb-4">Products & Projects</h2>
           <p className="max-w-2xl mx-auto text-lg text-muted-foreground">
-            A selection of AI and data science products and projects — from scientific research to large-scale production.
+            From scientific research to large-scale production — bridging ideas and real-world impact.
           </p>
         </div>
         <div className="max-w-6xl mx-auto space-y-16">
-          {catalogues.map(({ label, category }) => {
-            const group = projects.filter((p) => p.category === category);
-            if (!group.length) return null;
-            return (
-              <div key={category}>
-                <h3 className="text-xl font-semibold mb-6 pb-2 border-b">{label}</h3>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {group.map((project) => (
-                    <ProjectCard key={project.title} project={project} />
-                  ))}
+          {/* Current Work */}
+          <div>
+            <h3 className="text-xl font-semibold mb-6 pb-2 border-b">Current Work</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <ProjectCard project={featuredProject} />
+            </div>
+          </div>
+
+          {/* Research & Projects */}
+          <div>
+            <h3 className="text-xl font-semibold mb-6 pb-2 border-b">Research & Projects</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {projects.map((project) => (
+                <ProjectCard key={project.title} project={project} />
+              ))}
+            </div>
+          </div>
+
+          {/* Previous Products */}
+          <div>
+            <h3 className="text-xl font-semibold mb-6 pb-2 border-b">Previous Products — TalentNeuron</h3>
+            <div className="max-w-3xl space-y-3">
+              {previousProducts.map((product) => (
+                <div
+                  key={product.title}
+                  className="flex items-center justify-between gap-6 border rounded-xl px-6 py-4"
+                >
+                  <div className="min-w-0 flex-1">
+                    <div className="font-medium text-base leading-snug">{product.title}</div>
+                    <div className="text-xs text-muted-foreground mt-0.5">{product.description}</div>
+                  </div>
+                  <div className="flex items-center gap-2 shrink-0">
+                    {product.tags.map((tag) => (
+                      <Badge key={tag} variant="secondary" className="text-xs">{tag}</Badge>
+                    ))}
+                  </div>
                 </div>
-              </div>
-            );
-          })}
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>

@@ -18,10 +18,16 @@ const skillGroups = [
 
 const timeline = [
   {
+    role: "AI Project Lead, Engineering Center",
+    org: "SLAI",
+    period: "2026 – Present",
+    description: "Bridging scientific research and industrial applications.",
+  },
+  {
     role: "Tech Lead, AI and Data Science",
     org: "TalentNeuron, Munich",
-    period: "2025 – Present",
-    description: "Led LLM integration replacing 30+ ML models, reducing ~$1M in operational costs. Built an internal agentic AI system eliminating 80% of manual consultant work. Leading a team of 4 data scientists cross-functionally with engineering and product.",
+    period: "2024 – 2026",
+    description: "Led LLM integration replacing 30+ ML models, reducing ~$1M in operational costs. Built an internal agentic AI system eliminating 80% of manual consultant work.",
   },
   {
     role: "Lead Data Scientist, ML Engineer",
