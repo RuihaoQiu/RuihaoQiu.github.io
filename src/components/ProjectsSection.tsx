@@ -1,17 +1,28 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "./ui/card";
 import { Badge } from "./ui/badge";
 import { Button } from "./ui/button";
-import { ExternalLink, Github, FlaskConical, Atom, BookOpen, TrendingUp, Calculator, ArrowRight, LucideIcon } from "lucide-react";
+import { ExternalLink, Github, FlaskConical, Atom, BookOpen, TrendingUp, Calculator, ArrowRight, ChefHat, LucideIcon } from "lucide-react";
 
-const featuredProject = {
-  title: "FiberX",
-  description:
-    "GUI application for scientific researchers to analyze optical fiber sensor spectrum data in real-time — supports multi-sensor types, spectral range selection, and live data acquisition.",
-  tags: ["Python", "Spectrum Analysis", "GUI"],
-  github: "https://github.com/RuihaoQiu/FiberX",
-  demo: "/#/fiberx",
-  icon: FlaskConical,
-};
+const featuredProjects = [
+  {
+    title: "Materials Kitchen",
+    description:
+      "AI agents that run materials simulations on a real cluster, and a loop that improves them from their own mistakes.",
+    tags: ["AI Agents", "DFT", "Molecular Dynamics"],
+    github: "https://github.com/RuihaoQiu/materials-kitchen",
+    demo: "https://ruihaoqiu.github.io/materials-kitchen/",
+    icon: ChefHat,
+  },
+  {
+    title: "FiberX",
+    description:
+      "GUI application for scientific researchers to analyze optical fiber sensor spectrum data in real-time — supports multi-sensor types, spectral range selection, and live data acquisition.",
+    tags: ["Python", "Spectrum Analysis", "GUI"],
+    github: "https://github.com/RuihaoQiu/FiberX",
+    demo: "/#/fiberx",
+    icon: FlaskConical,
+  },
+];
 
 const projects: { title: string; description: string; tags: string[]; github: string; demo: string; icon: LucideIcon }[] = [
   {
@@ -139,7 +150,9 @@ export function ProjectsSection() {
           <div>
             <h3 className="text-xl font-semibold mb-6 pb-2 border-b">Current Work</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              <ProjectCard project={featuredProject} />
+              {featuredProjects.map((project) => (
+                <ProjectCard key={project.title} project={project} />
+              ))}
             </div>
           </div>
 
