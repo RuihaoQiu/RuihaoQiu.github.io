@@ -16,10 +16,10 @@ const featuredProjects = [
   {
     title: "FiberX",
     description:
-      "GUI application for scientific researchers to analyze optical fiber sensor spectrum data in real-time — supports multi-sensor types, spectral range selection, and live data acquisition.",
-    tags: ["Python", "Spectrum Analysis", "GUI"],
+      "Lab software for fiber-optic biosensors: eight spectrometers read in parallel, every absorption dip tracked live, and a 96-well binding assay run from one recipe.",
+    tags: ["Python", "PyQt6", "Spectrum Analysis"],
     github: "https://github.com/RuihaoQiu/FiberX",
-    demo: "/#/fiberx",
+    demo: "https://ruihaoqiu.github.io/FiberX/",
     icon: FlaskConical,
   },
 ];
